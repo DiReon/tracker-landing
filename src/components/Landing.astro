@@ -1,0 +1,568 @@
+---
+  import { copy, type Lang } from '../i18n/copy';
+  interface Props {
+    lang: Lang;
+  }
+  const { lang } = Astro.props;
+  const t = copy[lang];
+  const otherHref = t.langSwitch.href;
+  const contacts = {
+    whatsapp: 'https://wa.me/34623328623',
+    telegram: 'https://t.me/dima_go',
+    max: 'tel:+79872467497',
+  };
+---
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href={lang === 'ru' ? '/' : '/en/'} aria-label={t.footer.rights}>
+      <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="#006e2f" d="M5.4,19.6Q4.28,18.48 3.64,17Q3,15.53 3,13.95q0-1.57 0.6-3.11T5.55,7.95q0.88-0.88 2.16-1.5t3.05-0.99t4.03-0.44T19.85,5.2q0.2,2.65 0.13,4.88t-0.41,4.01q-0.34,1.79-0.95,3.13T17.1,19.45q-1.33,1.32-2.81,1.94T11.25,22q-1.63,0-3.17-0.64T5.4,19.6Z"/></svg>
+      <span>{t.footer.rights}</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#features">{t.nav.features}</a>
+      <a href="#how">{t.nav.how}</a>
+      <a href="#pricing">{t.nav.pricing}</a>
+      <a href="#faq">{t.nav.faq}</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="lang" href={otherHref} hreflang={lang === 'ru' ? 'en' : 'ru'}>{t.langSwitch.label}</a>
+      <a class="btn btn-ghost btn-small" href={t.links.login}>{t.nav.login}</a>
+      <a class="btn btn-small" href={t.links.register}>{t.nav.start}</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>{t.hero.title}</h1>
+        <p class="lead">{t.hero.subtitle}</p>
+        <div class="hero-cta">
+          <a class="btn" href={t.links.register}>{t.hero.cta}</a>
+          <a class="btn btn-ghost" href="#how">{t.hero.secondary}</a>
+        </div>
+        <p class="note">{t.hero.trialNote}</p>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="phone-screen">
+          <div class="ring-card">
+            <div class="kcal">1 240</div>
+            <div class="kcal-label">{t.hero.mock.kcal}</div>
+            <div class="macros">
+              <div><span class="v" style="color: var(--protein)">62g</span><span class="k">{t.hero.mock.protein}</span><i style="background: var(--protein)"></i></div>
+              <div><span class="v" style="color: var(--carbs)">110g</span><span class="k">{t.hero.mock.carbs}</span><i style="background: var(--carbs)"></i></div>
+              <div><span class="v" style="color: var(--fat)">38g</span><span class="k">{t.hero.mock.fat}</span><i style="background: var(--fat)"></i></div>
+            </div>
+            <div class="target">{t.hero.mock.targets}</div>
+          </div>
+          <div class="meal-card">
+            <div>
+              <strong>{t.hero.mock.meal}</strong>
+              <small>{t.hero.mock.items}</small>
+            </div>
+            <span class="meal-kcal">330 {t.hero.mock.kcal}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="container">
+      <h2 class="section-title">{t.how.title}</h2>
+      <p class="section-lead">{t.how.lead}</p>
+      <ol class="steps">
+        {t.how.steps.map((step, i) => (
+          <li class="card step">
+            <span class="step-num">{i + 1}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section alt" id="features">
+    <div class="container">
+      <h2 class="section-title">{t.features.title}</h2>
+      <p class="section-lead">{t.features.lead}</p>
+      <div class="grid">
+        {t.features.items.map((item) => (
+          <article class="card">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="container">
+      <h2 class="section-title">{t.pricing.title}</h2>
+      <p class="section-lead">{t.pricing.lead}</p>
+      <p class="currency">{t.pricing.currency}</p>
+      <div class="grid plans">
+        {t.pricing.plans.map((plan, i) => (
+          <article class={`card plan ${i === 3 ? 'featured' : ''}`}>
+            {i === 3 && <span class="badge">{t.pricing.bestValue}</span>}
+            <h3>{plan.label}</h3>
+            <p class="price">{plan.price}</p>
+            <p class="muted">{t.pricing.perPlan}</p>
+          </article>
+        ))}
+      </div>
+      <p class="pricing-note">{t.pricing.note}</p>
+      <div class="center">
+        <a class="btn" href={t.links.register}>{t.pricing.cta}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="faq">
+    <div class="container narrow">
+      <h2 class="section-title">{t.faq.title}</h2>
+      <div class="faq">
+        {t.faq.items.map((item) => (
+          <details class="card">
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section final">
+    <div class="container center">
+      <h2 class="section-title">{t.finalCta.title}</h2>
+      <p class="section-lead">{t.finalCta.text}</p>
+      <a class="btn btn-light" href={t.links.register}>{t.finalCta.cta}</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <strong>{t.footer.rights}</strong>
+      <p class="muted">{t.footer.disclaimer}</p>
+    </div>
+    <div>
+      <strong>{t.footer.contacts}</strong>
+      <ul class="contacts">
+        <li><a href={contacts.whatsapp} rel="noopener">{t.footer.whatsapp}</a></li>
+        <li><a href={contacts.telegram} rel="noopener">{t.footer.telegram}</a></li>
+        <li><a href={contacts.max} rel="noopener">{t.footer.max}</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(248, 250, 252, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 64px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.25rem;
+    margin-left: auto;
+  }
+
+  .nav-links a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .lang {
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0.3rem 0.6rem;
+  }
+
+  .hero {
+    padding: 4.5rem 0 5rem;
+    background: linear-gradient(180deg, #f0fdf4 0%, var(--bg) 100%);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    line-height: 1.1;
+    margin: 0 0 1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    font-size: 1.15rem;
+    color: #334155;
+    max-width: 34rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .note,
+  .muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .phone {
+    justify-self: center;
+    width: min(320px, 100%);
+    background: #0f172a;
+    border-radius: 36px;
+    padding: 12px;
+    box-shadow: 0 30px 60px -20px rgba(15, 23, 42, 0.35);
+  }
+
+  .phone-screen {
+    background: var(--bg);
+    border-radius: 26px;
+    padding: 1rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .ring-card,
+  .meal-card,
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
+  }
+
+  .ring-card {
+    padding: 1.25rem 1rem;
+    text-align: center;
+  }
+
+  .kcal {
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--green);
+    line-height: 1;
+  }
+
+  .kcal-label {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .macros {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .macros div {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .macros .v {
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+
+  .macros .k {
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .macros i {
+    height: 4px;
+    border-radius: 2px;
+    display: block;
+  }
+
+  .target {
+    margin-top: 0.9rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .meal-card {
+    padding: 0.9rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .meal-card small {
+    display: block;
+    color: var(--muted);
+  }
+
+  .meal-kcal {
+    color: var(--green);
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .section {
+    padding: 4.5rem 0;
+  }
+
+  .section.alt {
+    background: #f1f5f9;
+  }
+
+  .narrow {
+    max-width: 46rem;
+  }
+
+  .steps,
+  .grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
+
+  .card h3 {
+    margin: 0.25rem 0 0.4rem;
+    font-size: 1.1rem;
+  }
+
+  .card p {
+    margin: 0;
+    color: #475569;
+  }
+
+  .step-num {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--green-soft);
+    color: var(--green-dark);
+    font-weight: 700;
+  }
+
+  .plans {
+    grid-template-columns: repeat(4, 1fr);
+    margin-bottom: 1.5rem;
+  }
+
+  .plan {
+    position: relative;
+    text-align: center;
+  }
+
+  .plan h3 {
+    margin: 0.5rem 0;
+  }
+
+  .plan.featured {
+    border: 2px solid var(--green);
+  }
+
+  .price {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--green);
+    margin: 0.25rem 0;
+  }
+
+  .badge {
+    position: absolute;
+    top: -0.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--green);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .currency,
+  .pricing-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .pricing-note {
+    margin: 0 0 1.5rem;
+  }
+
+  .center {
+    text-align: center;
+  }
+
+  .faq {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .faq details {
+    padding: 0;
+  }
+
+  .faq summary {
+    cursor: pointer;
+    padding: 1.1rem 1.5rem;
+    font-weight: 600;
+    list-style: none;
+  }
+
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq summary::after {
+    content: '+';
+    float: right;
+    color: var(--green);
+  }
+
+  .faq details[open] summary::after {
+    content: '−';
+  }
+
+  .faq details p {
+    padding: 0 1.5rem 1.1rem;
+    margin: 0;
+    color: #475569;
+  }
+
+  .final {
+    background: var(--green);
+    color: #fff;
+  }
+
+  .final .section-lead {
+    color: #dcfce7;
+  }
+
+  .btn-light {
+    background: #fff;
+    color: var(--green-dark);
+    border-color: #fff;
+  }
+
+  .btn-light:hover {
+    background: var(--green-soft);
+  }
+
+  .site-footer {
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--line);
+    background: #fff;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .contacts {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  @media (max-width: 900px) {
+    .nav-links {
+      display: none;
+    }
+
+    .hero-grid,
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .steps,
+    .grid {
+      grid-template-columns: 1fr;
+    }
+
+    .plans {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .nav-actions .btn-ghost {
+      display: none;
+    }
+
+    .plans {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

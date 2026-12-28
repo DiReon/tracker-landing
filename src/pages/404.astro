@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base lang="ru" title="Страница не найдена — Трекер питания" description="Страница не найдена.">
+  <main class="notfound">
+    <h1>404</h1>
+    <p>Страница не найдена. <a href="/">На главную</a> · <a href="/en/">English</a></p>
+  </main>
+</Base>
+
+<style>
+  .notfound {
+    min-height: 70vh;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    gap: 0.5rem;
+    padding: 2rem;
+  }
+</style>
